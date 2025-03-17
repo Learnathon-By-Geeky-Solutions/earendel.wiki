@@ -11,5 +11,5 @@
 - 🤖 **[Development Process](development-process)**
 - 🧪 **[Testing](testing)**
 - 👀 **[Code Review Process](code-review-process)**
-- 🚀 **[CI/CD Pipeline](release-and-deployment-process)**
-- 🤝 **[Our Team](13-team-and-collaboration)**
+- 🚀 **[CI/CD Pipeline](ci/cd pipeline)**
+- 🤝 **[Our Team](team)**
