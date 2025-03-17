@@ -1,9 +1,6 @@
-## Welcome to the Team _Earendel_ Wiki!
-
+## Welcome to the **Team Earendel** Wiki!
 
 Welcome to the TalentMesh Wiki! This is the central hub for all documentation related to our hackathon project, **TalentMesh**, an innovative *Interview as a Service (IaaS)* platform.
-
-
 
 ### Table of Contents
 
@@ -23,4 +20,3 @@ Welcome to the TalentMesh Wiki! This is the central hub for all documentation re
 | 🚀 **[CI/CD Pipeline](release-and-deployment-process)**| Release management, deployment pipeline, and versioning |
 | 🤝 **[Our Team](13-team-and-collaboration)**           | Team structure, roles, and collaboration tools           |
 
----
