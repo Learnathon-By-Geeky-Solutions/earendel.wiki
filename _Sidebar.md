@@ -1,7 +1,3 @@
-# 🚀 TalentMesh Wiki
-
----
-
 # 📖 Table of Contents
 
 - 🏠 [Home](#1-home)  
@@ -18,9 +14,6 @@
 ---
  
 *   **📚 Documentation**
-    *   [API Documentation](Link to API Documentation) [16]
-    *   [Architecture Guide](Link to Architecture Guide) [16]
-    *   [Developer Guide](Link to Developer Guide) [16]
-    *   [Configuration Guide](Link to Configuration Guide) [16]
-
+    *   [API Documentation](Link to API Documentation) 
+    *   [Architecture Guide](Link to Architecture Guide)
 ---
