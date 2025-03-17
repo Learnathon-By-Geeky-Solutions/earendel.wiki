@@ -1,18 +1,26 @@
-## Welcome to the earendel wiki!
+## Welcome to the Team _Earendel_ Wiki!
 
-# [Project] Wiki Template
 
-This is a wiki template. I believe this is the minimum documentation each project should have.
+Welcome to the TalentMesh Wiki! This is the central hub for all documentation related to our hackathon project, **TalentMesh**, an innovative *Interview as a Service (IaaS)* platform.
 
-The structure of the repository is as shown below:
 
-| Topic                                                 | Description                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Team](./01-team)                                     | Documents related to team structure                          |
-| [Onboarding](./02-onboarding)                         | Documents related to new developer onboarding                |
-| [Development Process](./03-development-process)       | Documents related to software development process            |
-| [Architecture](./04-architecture)                     | Documents related to software architecture                   |
-| [Design Docs](./05-design-docs)                       | Documents related to engineering design documents            |
-| [Code Review Process](./06-code-review-process)       | Documents related to code review process, definition of ready/done |
-| [Delivery Metrics](./07-delivery-metrics)             | Documents release to each Sprint delivery metrics            |
-| [Release and Deployment](./08-release-and-deployment) | Documents related to release and deployment                  |
+
+### Table of Contents
+
+| Topic                                                  | Description                                              |
+|--------------------------------------------------------|----------------------------------------------------------|
+| 🏠 **[Home](home)**                                    | The main entry point to the TalentMesh Wiki              |
+| 👋 **[Project Overview](project-overview)**            | Overview of TalentMesh, its goals, and key features      |
+| 🚀 **[Features](features)**                            | Detailed list of platform features and functionalities   |
+| 🎨 **[Design Documentation](design-documentation)**    | UI/UX designs, wireframes, and design decisions         |
+| 📝 **[Software Requirements Specification (SRS)](software-requirement-specification)** | Functional and non-functional requirements  |
+| 🛠️ **[Software Architecture](software-architecture)**  | Architecture overview, diagrams, and tech stack         |
+| ⛁ **[Database Design](database-design)**               | Database schema, ER diagrams, and data model details     |
+| 📦 **[API Documentation](api-documentation)**          | API endpoints, operations, and business logic            |
+| 🤖 **[Development Process](development-process)**      | Development methodology, tools, and coding standards     |
+| 🧪 **[Testing](testing)**                              | Testing strategy, unit tests, and validation plan        |
+| 👀 **[Code Review Process](code-review-process)**      | Code review guidelines, tools, and best practices        |
+| 🚀 **[CI/CD Pipeline](release-and-deployment-process)**| Release management, deployment pipeline, and versioning |
+| 🤝 **[Our Team](13-team-and-collaboration)**           | Team structure, roles, and collaboration tools           |
+
+---
