@@ -1,19 +1,17 @@
 # 📖 Table of Contents
-
-- 🏠 [Home](#1-home)  
-- 📋 [Project Overview](#3-project-overview)  
-- 📝 [Software Requirements Specification (SRS)](#6-software-requirements-specification-srs)  
-- 🏗️ [Software Architecture](#7-software-architecture)  
-- 🎨 [Design Documentation](#8-design-documentation)  
-- 🔨 [Development Process](#9-development-process)  
-- 👀 [Code Review Process](#10-code-review-process)  
-- 🚀 [Release and Deployment Process](#11-release-and-deployment-process)  
-- 🧪 [Testing and Validation](#12-testing-and-validation)  
-- 🤝 [Our Team](#13-team-and-collaboration)  
-
----
  
-*   **📚 Documentation**
-    *   [API Documentation](Link to API Documentation) 
-    *   [Architecture Guide](Link to Architecture Guide)
+- 🏠 **[Home](home)**  
+- 👋 **[Project Overview](project-overview)**  
+- 🚀 **[Features](features)** 
+- 🎨 **[Design Documentation](design-documentation)**
+- 📝 **[Software Requirements Specification (SRS)](software-requirement-specification)**  
+- 🛠️ **[Software Architecture](software-architecture)**  
+- ⛁ **[Database Design](database-design)**
+- 📦 **[API Documentation](api-documentation)**
+- 🤖 **[Development Process](development-process)**
+- 🧪 **[Testing](testing)**
+- 👀 **[Code Review Process](code-review-process)**
+- 🚀 **[CI/CD Pipeline](release-and-deployment-process)**
+- 🤝 **[Our Team](13-team-and-collaboration)**
+
 ---
