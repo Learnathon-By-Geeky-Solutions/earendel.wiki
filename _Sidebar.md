@@ -13,5 +13,3 @@
 - 👀 **[Code Review Process](code-review-process)**
 - 🚀 **[CI/CD Pipeline](release-and-deployment-process)**
 - 🤝 **[Our Team](13-team-and-collaboration)**
-
----
