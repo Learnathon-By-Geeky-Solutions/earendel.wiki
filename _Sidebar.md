@@ -5,7 +5,8 @@
 - 🚀 **[Features](features)** 
 - 🎨 **[Design Documentation](design-documentation)**
 - 📝 **[Software Requirements Specification (SRS)](software-requirement-specification)**  
-- 🛠️ **[Software Architecture](software-architecture)**  
+- 🛠️ **[Software Architecture](software-architecture)**
+- 💡 **[Technology Stack](technology-stack)**    
 - ⛁ **[Database Design](database-design)**
 - 📦 **[API Documentation](api-documentation)**
 - 🤖 **[Development Process](development-process)**
