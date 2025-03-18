@@ -39,4 +39,12 @@ TalentMesh is a next-generation Interview as a Service (IaaS) platform designed 
 [Detailed instructions to be added]
 
 #### HR Portal
-**Guide for HR Profe
+**Guide for HR Professionals**
+
+- Manage job postings and recruitment workflows
+- Track candidate progress
+- Analyze hiring metrics
+
+[Detailed instructions to be added]
+
+---
