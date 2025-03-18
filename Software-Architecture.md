@@ -1,3 +1,30 @@
+### Architecture
+TalentMesh is built with a robust technical foundation to ensure scalability, maintainability, and performance.
+
+**Core Architecture**
+- **Pattern**: Modular Monolithic
+- **Design**: Clean Architecture
+- **Principles**: SOLID, Domain-Driven Design (DDD)
+
+**Modules**
+- **Interview Engine**: Handles real-time code execution, assessment management, and scoring.
+- **User Management**: Manages identity, access control, and profiles.
+- **Recruitment**: Oversees job postings and candidate tracking.
+- **Analytics**: Provides reporting and performance metrics.
+
+**Technology Stack**
+- **Framework**: ASP.NET Core 8.0
+- **Database**: PostgreSQL 15
+- **Caching**: Redis
+- **Real-time**: SignalR
+- **Frontend**: Angular 17
+
+**Development Practices**
+- Domain-Driven Design (DDD)
+- Command Query Responsibility Segregation (CQRS)
+- Vertical Slice Architecture
+- Event-Driven Communication
+
 # [Project] Software Architecture
 
 We plan to build the application using [Architecture] style. 
