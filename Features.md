@@ -1,6 +1,4 @@
-### Key Features
-
-<html><head></head><body><h1>🚀 Features</h1>
+<html><head></head><body><h3>🚀 Key Features</h3>
 <h2>🎯 Core Features of TalentMesh</h2>
 <p>TalentMesh is designed to <strong>simplify and optimize</strong> the hiring process with powerful features that ensure <strong>efficiency, scalability, and accuracy</strong> in technical assessments.</p>
 <hr>
