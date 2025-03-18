@@ -12,19 +12,6 @@ TalentMesh is built with a robust technical foundation to ensure scalability, ma
 - **Recruitment**: Oversees job postings and candidate tracking.
 - **Analytics**: Provides reporting and performance metrics.
 
-**Technology Stack**
-- **Framework**: ASP.NET Core 8.0
-- **Database**: PostgreSQL 15
-- **Caching**: Redis
-- **Real-time**: SignalR
-- **Frontend**: Angular 17
-
-**Development Practices**
-- Domain-Driven Design (DDD)
-- Command Query Responsibility Segregation (CQRS)
-- Vertical Slice Architecture
-- Event-Driven Communication
-
 # [Project] Software Architecture
 
 We plan to build the application using [Architecture] style. 
