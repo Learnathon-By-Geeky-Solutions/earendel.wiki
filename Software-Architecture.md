@@ -62,29 +62,541 @@ Example Events:
 ## 🔹 Backend Project Structure  
 
 ```plaintext
-backend/
-├── Api/
-│   ├── Framework/
-│   │   ├── Core/                 # Shared kernel, base classes
-│   │   └── Infrastructure/       # Cross-cutting concerns
-│   │
-│   ├── Module/
-│   │   ├── Candidate/            # Candidate management module
-│   │   ├── Interviews/           # Interview handling module
-│   │   ├── Jobs/                 # Job posting & management
-│   │   ├── Experties/            # Skills & expertise tracking
-│   │   ├── Notifications/        # Notification system
-│   │   ├── Quizzes/              # Assessment & quiz system
-│   │   └── Evaluator/            # Interview evaluation system
-│   │
-│   ├── Migrations/
-│   │   └── PGSql/                # Database migrations
-│   │
-│   └── Server/                   # API host & configuration
-│
-├── Aspire/                        # .NET Aspire integration
-├── Shared/                        # Shared utilities & contracts
-└── Test/                          # Test projects (Unit & Integration)
+backend
+├── Api
+│   ├── Api.sln
+│   ├── Framework
+│   │   ├── Core
+│   │   │   ├── Audit
+│   │   │   │   ├── AuditTrail.cs
+│   │   │   │   ├── IAuditService.cs
+│   │   │   │   ├── TrailDto.cs
+│   │   │   │   └── TrailType.cs
+│   │   │   ├── Auth
+│   │   │   │   └── Jwt
+│   │   │   ├── Caching
+│   │   │   │   ├── CacheOptions.cs
+│   │   │   │   ├── CacheServiceExtensions.cs
+│   │   │   │   └── ICacheService.cs
+│   │   │   ├── Core.csproj
+│   │   │   ├── Domain
+│   │   │   │   ├── AuditableEntity.cs
+│   │   │   │   ├── BaseEntity.cs
+│   │   │   │   ├── Contracts
+│   │   │   │   └── Events
+│   │   │   ├── Exceptions
+│   │   │   │   ├── CustomException.cs
+│   │   │   │   ├── ForbiddenException.cs
+│   │   │   │   ├── NotFoundException.cs
+│   │   │   │   ├── TalentMeshException.cs
+│   │   │   │   └── UnauthorizedException.cs
+│   │   │   ├── Identity
+│   │   │   │   ├── Roles
+│   │   │   │   ├── Tokens
+│   │   │   │   └── Users
+│   │   │   ├── Jobs
+│   │   │   │   └── IJobService.cs
+│   │   │   ├── Mail
+│   │   │   │   ├── IMailService.cs
+│   │   │   │   ├── MailOptions.cs
+│   │   │   │   └── MailRequest.cs
+│   │   │   ├── Origin
+│   │   │   │   └── OriginOptions.cs
+│   │   │   ├── Paging
+│   │   │   │   ├── BaseFilter.cs
+│   │   │   │   ├── Extensions.cs
+│   │   │   │   ├── Filter.cs
+│   │   │   │   ├── IPageRequest.cs
+│   │   │   │   ├── IPagedList.cs
+│   │   │   │   ├── PagedList.cs
+│   │   │   │   ├── PaginationFilter.cs
+│   │   │   │   └── Search.cs
+│   │   │   ├── Persistence
+│   │   │   │   ├── DatabaseOptions.cs
+│   │   │   │   ├── IConnectionStringValidator.cs
+│   │   │   │   ├── IDbInitializer.cs
+│   │   │   │   └── IRepository.cs
+│   │   │   ├── Specifications
+│   │   │   │   ├── EntitiesByBaseFilterSpec.cs
+│   │   │   │   ├── EntitiesByPaginationFilterSpec.cs
+│   │   │   │   └── SpecificationBuilderExtensions.cs
+│   │   │   ├── Storage
+│   │   │   │   ├── File
+│   │   │   │   └── IStorageService.cs
+│   │   │   ├── TMCore.cs
+│   │   │   ├── Tenant
+│   │   │   │   ├── Abstractions
+│   │   │   │   ├── Dtos
+│   │   │   │   └── Features
+│   │   │   ├── bin
+│   │   │   │   └── Debug
+│   │   │   └── obj
+│   │   │       ├── Core.csproj.nuget.dgspec.json
+│   │   │       ├── Core.csproj.nuget.g.props
+│   │   │       ├── Core.csproj.nuget.g.targets
+│   │   │       ├── Debug
+│   │   │       ├── project.assets.json
+│   │   │       └── project.nuget.cache
+│   │   └── Infrastructure
+│   │       ├── Auth
+│   │       │   ├── CurrentUserMiddleware.cs
+│   │       │   ├── Jwt
+│   │       │   └── Policy
+│   │       ├── Behaviours
+│   │       │   └── ValidationBehavior.cs
+│   │       ├── Caching
+│   │       │   ├── DistributedCacheService.cs
+│   │       │   └── Extensions.cs
+│   │       ├── Common
+│   │       │   └── Extensions
+│   │       ├── Constants
+│   │       │   └── QueryStringKeys.cs
+│   │       ├── Cors
+│   │       │   ├── CorsOptions.cs
+│   │       │   └── Extensions.cs
+│   │       ├── Exceptions
+│   │       │   └── CustomExceptionHandler.cs
+│   │       ├── Extensions.cs
+│   │       ├── HealthChecks
+│   │       │   ├── HealthCheckEndpoint.cs
+│   │       │   └── HealthCheckMiddleware.cs
+│   │       ├── Identity
+│   │       │   ├── Audit
+│   │       │   ├── Extensions.cs
+│   │       │   ├── Persistence
+│   │       │   ├── RoleClaims
+│   │       │   ├── Roles
+│   │       │   ├── Tokens
+│   │       │   └── Users
+│   │       ├── Infrastructure.csproj
+│   │       ├── Jobs
+│   │       │   ├── Extensions.cs
+│   │       │   ├── HangfireCustomBasicAuthenticationFilter.cs
+│   │       │   ├── HangfireOptions.cs
+│   │       │   ├── HangfireService.cs
+│   │       │   ├── LogJobFilter.cs
+│   │       │   ├── TMJobActivator.cs
+│   │       │   └── TMJobFilter.cs
+│   │       ├── Logging
+│   │       │   └── Serilog
+│   │       ├── Mail
+│   │       │   ├── Extensions.cs
+│   │       │   └── SmtpMailService.cs
+│   │       ├── Messaging
+│   │       │   ├── IMessageBus.cs
+│   │       │   ├── MessagingExtensions.cs
+│   │       │   ├── RabbitMQMessageBus.cs
+│   │       │   └── RabbitMQOptions.cs
+│   │       ├── OpenApi
+│   │       │   ├── ConfigureSwaggerOptions.cs
+│   │       │   ├── Extensions.cs
+│   │       │   └── SwaggerDefaultValues.cs
+│   │       ├── Persistence
+│   │       │   ├── AppendGlobalQueryFilterExtension.cs
+│   │       │   ├── DbProviders.cs
+│   │       │   ├── Extensions.cs
+│   │       │   ├── Interceptors
+│   │       │   ├── SchemaNames.cs
+│   │       │   ├── Services
+│   │       │   └── TMDbContext.cs
+│   │       ├── RateLimit
+│   │       │   ├── Extensions.cs
+│   │       │   └── RateLimitOptions.cs
+│   │       ├── SecurityHeaders
+│   │       │   ├── Extensions.cs
+│   │       │   ├── SecurityHeaderOptions.cs
+│   │       │   └── SecurityHeaders.cs
+│   │       ├── SignalR
+│   │       │   ├── NotificationHub.cs
+│   │       │   └── SignalRExtensions.cs
+│   │       ├── Storage
+│   │       │   └── Files
+│   │       ├── TMInfrastructure.cs
+│   │       ├── Tenant
+│   │       │   ├── Abstractions
+│   │       │   ├── Endpoints
+│   │       │   ├── Extensions.cs
+│   │       │   ├── Persistence
+│   │       │   ├── Services
+│   │       │   └── TMTenantInfo.cs
+│   │       ├── bin
+│   │       │   └── Debug
+│   │       └── obj
+│   │           ├── Debug
+│   │           ├── Infrastructure.csproj.nuget.dgspec.json
+│   │           ├── Infrastructure.csproj.nuget.g.props
+│   │           ├── Infrastructure.csproj.nuget.g.targets
+│   │           ├── project.assets.json
+│   │           └── project.nuget.cache
+│   ├── Migrations
+│   │   └── PGSql
+│   │       ├── PGSql.csproj
+│   │       ├── bin
+│   │       │   └── Debug
+│   │       └── obj
+│   │           ├── Debug
+│   │           ├── PGSql.csproj.EntityFrameworkCore.targets
+│   │           ├── PGSql.csproj.nuget.dgspec.json
+│   │           ├── PGSql.csproj.nuget.g.props
+│   │           ├── PGSql.csproj.nuget.g.targets
+│   │           ├── project.assets.json
+│   │           └── project.nuget.cache
+│   ├── Module
+│   │   ├── Candidate
+│   │   │   ├── Candidate.Application
+│   │   │   │   ├── Candidate.Application.csproj
+│   │   │   │   ├── CandidateMetadata.cs
+│   │   │   │   ├── CandidateProfile
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Candidate.Domain
+│   │   │   │   ├── Candidate.Domain.csproj
+│   │   │   │   ├── CandidateProfile.cs
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Extention
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Candidate.Infrastructure
+│   │   │   │   ├── Candidate.Infrastructure.csproj
+│   │   │   │   ├── CandidateModule.cs
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Persistence
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Candidate.Test
+│   │   │       ├── Candidate.Test.csproj
+│   │   │       ├── CandidateProfile.cs
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   ├── Evaluator
+│   │   │   ├── Evaluator.Application
+│   │   │   │   ├── Evaluator.Application.csproj
+│   │   │   │   ├── EvaluatorMetadata.cs
+│   │   │   │   └── Interviewer
+│   │   │   ├── Evaluator.Domain
+│   │   │   │   ├── Evaluator.Domain.csproj
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Extensions
+│   │   │   │   ├── InterviewerApplication.cs
+│   │   │   │   ├── InterviewerAvailability.cs
+│   │   │   │   └── InterviewerEntryForm.cs
+│   │   │   ├── Evaluator.Infrastructure
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Evaluator.Infrastructure.csproj
+│   │   │   │   ├── EvaluatorModule.cs
+│   │   │   │   └── Persistence
+│   │   │   └── Evaluator.Test
+│   │   │       ├── Evaluator.Test.csproj
+│   │   │       ├── InterviewerApplicationHandlerTests.cs
+│   │   │       ├── InterviewerAvailabilityHandlerTests.cs
+│   │   │       └── InterviewerEntryFormHandlerTests.cs
+│   │   ├── Experties
+│   │   │   ├── Experties.Application
+│   │   │   │   ├── Experties.Application.csproj
+│   │   │   │   ├── ExpertiesMetadata.cs
+│   │   │   │   ├── Rubrics
+│   │   │   │   ├── Seniorities
+│   │   │   │   ├── SeniorityLevelJunctions
+│   │   │   │   ├── Skills
+│   │   │   │   ├── SubSkills
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Experties.Domain
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Experties.Domain.csproj
+│   │   │   │   ├── Rubric.cs
+│   │   │   │   ├── Seniority.cs
+│   │   │   │   ├── SeniorityLevelJunction.cs
+│   │   │   │   ├── Skill.cs
+│   │   │   │   ├── SubSkill.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Experties.Infrastructure
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Experties.Infrastructure.csproj
+│   │   │   │   ├── ExpertiesModule.cs
+│   │   │   │   ├── Messaging
+│   │   │   │   ├── Persistence
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Experties.Test
+│   │   │       ├── Experties.Test.csproj
+│   │   │       ├── Rubric.cs
+│   │   │       ├── Seniority.cs
+│   │   │       ├── SeniorityLevelJunction.cs
+│   │   │       ├── Skill.cs
+│   │   │       ├── SubSkill.cs
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   ├── Interviews
+│   │   │   ├── Interviews.Application
+│   │   │   │   ├── InterviewFeedbacks
+│   │   │   │   ├── InterviewQuestions
+│   │   │   │   ├── Interviews
+│   │   │   │   ├── Interviews.Application.csproj
+│   │   │   │   ├── InterviewsMetadata.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Interviews.Domain
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Interview.cs
+│   │   │   │   ├── InterviewFeedback.cs
+│   │   │   │   ├── InterviewQuestion.cs
+│   │   │   │   ├── Interviews.Domain.csproj
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Interviews.Infrastructure
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Interviews.Infrastructure.csproj
+│   │   │   │   ├── InterviewsModule.cs
+│   │   │   │   ├── Persistence
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Interviews.Test
+│   │   │       ├── Interview.cs
+│   │   │       ├── InterviewFeedback.cs
+│   │   │       ├── InterviewQuestion.cs
+│   │   │       ├── Interviews.Test.csproj
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   ├── Jobs
+│   │   │   ├── Jobs.Application
+│   │   │   │   ├── JobApplication
+│   │   │   │   ├── JobMetadata.cs
+│   │   │   │   ├── JobRequiredSkill
+│   │   │   │   ├── JobRequiredSubskill
+│   │   │   │   ├── Jobs
+│   │   │   │   ├── Jobs.Application.csproj
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Jobs.Domain
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Extention
+│   │   │   │   ├── JobApplication.cs
+│   │   │   │   ├── JobRequiredSkill.cs
+│   │   │   │   ├── JobRequiredSubskill.cs
+│   │   │   │   ├── Jobs.Domain.csproj
+│   │   │   │   ├── Jobs.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Jobs.Infrastructure
+│   │   │       ├── Endpoints
+│   │   │       ├── JobModule.cs
+│   │   │       ├── Jobs.Infrastructure.csproj
+│   │   │       ├── Persistence
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   ├── Notifications
+│   │   │   ├── Notifications.Application
+│   │   │   │   ├── Notifications
+│   │   │   │   ├── Notifications.Application.csproj
+│   │   │   │   ├── NotificationsMetadata.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Notifications.Domain
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── Notification.cs
+│   │   │   │   ├── Notifications.Domain.csproj
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Notifications.Infrastructure
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Notifications.Infrastructure.csproj
+│   │   │   │   ├── NotificationsModule.cs
+│   │   │   │   ├── Persistence
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Notifications.Test
+│   │   │       ├── Notification.cs
+│   │   │       ├── Notifications.Test.csproj
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   ├── Quizzes
+│   │   │   ├── Quizzes.Application
+│   │   │   │   ├── QuizAttemptAnswers
+│   │   │   │   ├── QuizAttempts
+│   │   │   │   ├── QuizQuestions
+│   │   │   │   ├── Quizzes.Application.csproj
+│   │   │   │   ├── QuizzesMetadata.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Quizzes.Domain
+│   │   │   │   ├── Events
+│   │   │   │   ├── Exceptions
+│   │   │   │   ├── QuizAttempt.cs
+│   │   │   │   ├── QuizAttemptAnswer.cs
+│   │   │   │   ├── QuizQuestion.cs
+│   │   │   │   ├── Quizzes.Domain.csproj
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   ├── Quizzes.Infrastructure
+│   │   │   │   ├── Endpoints
+│   │   │   │   ├── Persistence
+│   │   │   │   ├── Quizzes.Infrastructure.csproj
+│   │   │   │   ├── QuizzesModule.cs
+│   │   │   │   ├── bin
+│   │   │   │   └── obj
+│   │   │   └── Quizzes.Test
+│   │   │       ├── QuizAttempt.cs
+│   │   │       ├── QuizAttemptAnswer.cs
+│   │   │       ├── QuizQuesion.cs
+│   │   │       ├── Quizzes.Test.csproj
+│   │   │       ├── bin
+│   │   │       └── obj
+│   │   └── User
+│   │       ├── User.Application
+│   │       │   ├── bin
+│   │       │   └── obj
+│   │       ├── User.Domain
+│   │       │   ├── bin
+│   │       │   └── obj
+│   │       └── User.Infrastructure
+│   │           ├── bin
+│   │           └── obj
+│   └── Server
+│       ├── Extensions.cs
+│       ├── Program.cs
+│       ├── Properties
+│       │   └── launchSettings.json
+│       ├── Server.csproj
+│       ├── Server.http
+│       ├── appsettings.Development.json
+│       ├── appsettings.json
+│       ├── assets
+│       │   └── defaults
+│       │       └── profile-picture.webp
+│       ├── bin
+│       │   └── Debug
+│       │       └── net8.0
+│       └── obj
+│           ├── Debug
+│           │   └── net8.0
+│           ├── Server.csproj.EntityFrameworkCore.targets
+│           ├── Server.csproj.nuget.dgspec.json
+│           ├── Server.csproj.nuget.g.props
+│           ├── Server.csproj.nuget.g.targets
+│           ├── project.assets.json
+│           └── project.nuget.cache
+├── Aspire
+│   ├── Aspire.AppHost
+│   │   ├── Aspire.AppHost.csproj
+│   │   ├── Program.cs
+│   │   ├── Properties
+│   │   │   └── launchSettings.json
+│   │   ├── appsettings.Development.json
+│   │   ├── appsettings.json
+│   │   ├── bin
+│   │   │   └── Debug
+│   │   │       └── net8.0
+│   │   └── obj
+│   │       ├── Aspire.AppHost.csproj.nuget.dgspec.json
+│   │       ├── Aspire.AppHost.csproj.nuget.g.props
+│   │       ├── Aspire.AppHost.csproj.nuget.g.targets
+│   │       ├── Debug
+│   │       │   └── net8.0
+│   │       ├── project.assets.json
+│   │       └── project.nuget.cache
+│   ├── Aspire.ServiceDefaults
+│   │   ├── Aspire.ServiceDefaults.csproj
+│   │   ├── Extensions.cs
+│   │   ├── MetricsConstants.cs
+│   │   ├── bin
+│   │   │   └── Debug
+│   │   │       └── net8.0
+│   │   └── obj
+│   │       ├── Aspire.ServiceDefaults.csproj.nuget.dgspec.json
+│   │       ├── Aspire.ServiceDefaults.csproj.nuget.g.props
+│   │       ├── Aspire.ServiceDefaults.csproj.nuget.g.targets
+│   │       ├── Debug
+│   │       │   └── net8.0
+│   │       ├── project.assets.json
+│   │       └── project.nuget.cache
+│   └── Aspire.sln
+├── Dockerfile
+├── Shared
+│   ├── Authorization
+│   │   ├── AppConstants.cs
+│   │   ├── ClaimsPrincipalExtensions.cs
+│   │   ├── IdentityConstants.cs
+│   │   ├── TMActions.cs
+│   │   ├── TMClaims.cs
+│   │   ├── TMPermissions.cs
+│   │   ├── TMResources.cs
+│   │   ├── TMRoles.cs
+│   │   └── TenantConstants.cs
+│   ├── Shared.csproj
+│   ├── bin
+│   │   └── Debug
+│   │       └── net8.0
+│   │           ├── Shared.deps.json
+│   │           ├── Shared.dll
+│   │           └── Shared.pdb
+│   └── obj
+│       ├── Debug
+│       │   └── net8.0
+│       │       ├── Shared.AssemblyInfo.cs
+│       │       ├── Shared.AssemblyInfoInputs.cache
+│       │       ├── Shared.GeneratedMSBuildEditorConfig.editorconfig
+│       │       ├── Shared.GlobalUsings.g.cs
+│       │       ├── Shared.assets.cache
+│       │       ├── Shared.csproj.CoreCompileInputs.cache
+│       │       ├── Shared.csproj.FileListAbsolute.txt
+│       │       ├── Shared.dll
+│       │       ├── Shared.pdb
+│       │       ├── Shared.sourcelink.json
+│       │       ├── ref
+│       │       └── refint
+│       ├── Shared.csproj.nuget.dgspec.json
+│       ├── Shared.csproj.nuget.g.props
+│       ├── Shared.csproj.nuget.g.targets
+│       ├── project.assets.json
+│       └── project.nuget.cache
+├── Test
+│   ├── Test.csproj
+│   ├── bin
+│   │   └── Debug
+│   │       └── net8.0
+│   └── obj
+│       └── Debug
+│           └── net8.0
+│               ├── Test.AssemblyInfo.cs
+│               ├── Test.AssemblyInfoInputs.cache
+│               ├── Test.GeneratedMSBuildEditorConfig.editorconfig
+│               ├── Test.GlobalUsings.g.cs
+│               ├── Test.csproj.AssemblyReference.cache
+│               ├── ref
+│               └── refint
+├── docker-compose.yml
+├── menifest
+│   ├── aspire-deployment.yaml
+│   ├── aspire-service.yaml
+│   ├── backend-deployment.yaml
+│   ├── backend-service.yaml
+│   ├── grafana-data-persistentvolumeclaim.yaml
+│   ├── grafana-deployment.yaml
+│   ├── grafana-service.yaml
+│   ├── node-exporter-deployment.yaml
+│   ├── node-exporter-service.yaml
+│   ├── postgres-data-persistentvolumeclaim.yaml
+│   ├── postgres-deployment.yaml
+│   ├── postgres-service.yaml
+│   ├── prometheus-cm0-configmap.yaml
+│   ├── prometheus-deployment.yaml
+│   ├── prometheus-service.yaml
+│   ├── rabbitmq-deployment.yaml
+│   ├── rabbitmq-service.yaml
+│   ├── redis-deployment.yaml
+│   └── redis-service.yaml
+└── prometheus.yml
+
+267 directories, 265 files
+
 ```
 
 📌 **Key Benefits of This Structure:**  
