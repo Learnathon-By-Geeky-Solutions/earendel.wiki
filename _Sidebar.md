@@ -14,4 +14,4 @@
 - 👀 **[Code Review Process](code-review-process)**
 - 🚀 **[CI/CD Pipeline](release-and-deployment-pipeline
 )**
-- 🤝 **[Our Team](team)**
+- 🤝 **[Our Team & Journey](team)**
